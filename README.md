@@ -148,9 +148,3 @@ Items are objects:
 | Tick | Vertical rule + optional date label on ruler. |
 | Inclusive End | End date counts fully toward width. |
 | Marquee | Drag rectangle selecting multiple items. |
-
-## 12. License / Usage
-Internal assignment / evaluation prototype. No open-source license declared.
-
----
-If you need this README translated or trimmed for brevity, let me know.
