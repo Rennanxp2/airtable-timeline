@@ -1,0 +1,253 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+/* Usage summary panel */
+.tl-usage {
+  background: #fff8d8;
+  border: 1px solid #e5d18a;
+  padding: 8px 12px;
+  margin: 0 16px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tl-usage ul {
+  margin: 4px 0 4px 18px;
+  padding: 0;
+}
+.tl-usage > ul {
+  margin-top: 6px;
+}
+.tl-usage li {
+  margin: 2px 0;
+}
+@media (prefers-color-scheme: dark) {
+  .tl-usage {
+    background: #3a300d;
+    border-color: #6a5a20;
+  }
+}
+/* Screen reader only utility */
+.tl-sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+h2,
+h3 {
+  margin: 8px 16px;
+}
+
+.tl-root {
+  margin: 0 16px 32px;
+}
+.tl-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.tl-controls input[type='range'] {
+  width: 200px;
+}
+
+.tl-container {
+  position: relative;
+  overflow: auto;
+  border: 1px solid #ddd;
+  background: linear-gradient(#fafafa, #f4f4f4);
+  padding-bottom: 8px;
+}
+/* Ruler */
+.tl-ruler {
+  position: relative;
+  height: 32px;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+  font-size: 10px;
+  color: #555;
+}
+.tl-tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.tl-tick .tl-tick-label {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  white-space: nowrap;
+  color: #555;
+  pointer-events: none;
+}
+.tl-tick.month {
+  background: #999;
+}
+.tl-tick.month .tl-tick-label {
+  font-weight: 600;
+  color: #222;
+}
+@media (prefers-color-scheme: dark) {
+  .tl-tick {
+    background: #2a2a2a;
+  }
+  .tl-tick .tl-tick-label {
+    color: #aaa;
+  }
+  .tl-tick.month {
+    background: #555;
+  }
+  .tl-tick.month .tl-tick-label {
+    color: #eee;
+  }
+}
+
+.tl-lanes {
+  position: relative;
+}
+.tl-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #eee;
+  height: 40px;
+}
+.tl-lane:first-child {
+  border-top: none;
+}
+
+/* ItemBar */
+.tl-item {
+  position: absolute;
+  top: 4px;
+  height: 32px;
+  background: #4f7cff;
+  color: white;
+  border-radius: 4px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+.tl-item:focus {
+  outline: 2px solid #ffcc33;
+  outline-offset: 2px;
+}
+.tl-item.dragging {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  cursor: grabbing;
+}
+.tl-item:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+.tl-item input {
+  font-size: 12px;
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+.tl-item input:focus {
+  background: #fff;
+  color: #000;
+}
+
+.tl-resizer {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+}
+.tl-resizer.start {
+  left: 0;
+  transform: translateX(-3px);
+}
+.tl-resizer.end {
+  right: 0;
+  transform: translateX(3px);
+}
+.tl-resizer:after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 2px;
+  right: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+}
+.tl-item:hover .tl-resizer:after {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Scrollbar subtle styling */
+.tl-container::-webkit-scrollbar {
+  height: 10px;
+}
+.tl-container::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+.tl-container::-webkit-scrollbar-thumb {
+  background: #c2c2c2;
+  border-radius: 5px;
+}
+.tl-container::-webkit-scrollbar-thumb:hover {
+  background: #a7a7a7;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121212;
+    color: #ddd;
+  }
+  .tl-container {
+    border-color: #333;
+    background: linear-gradient(#1e1e1e, #222);
+  }
+  .tl-ruler {
+    background: #181818;
+    border-bottom-color: #333;
+    color: #bbb;
+  }
+  .tl-tick {
+    background: #2a2a2a;
+  }
+  .tl-tick.month {
+    background: #555;
+  }
+  .tl-lane {
+    border-top-color: #2a2a2a;
+  }
+  .tl-item {
+    background: #3b6bd6;
+  }
+  .tl-item input {
+    background: #2d2d2d;
+    color: #eee;
+  }
+}
